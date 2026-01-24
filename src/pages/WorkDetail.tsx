@@ -1,0 +1,92 @@
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import MainLayout from "@/components/MainLayout";
+import { usePainting } from "@/hooks/usePaintings";
+import { Button } from "@/components/ui/button";
+
+const WorkDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  const { data: painting, isLoading } = usePainting(id || "");
+
+  if (isLoading) {
+    return (
+      <MainLayout>
+        <div className="max-w-5xl animate-pulse">
+          <div className="aspect-[16/9] bg-muted rounded-gallery mb-8" />
+          <div className="h-12 bg-muted rounded w-1/2 mb-4" />
+          <div className="h-6 bg-muted rounded w-3/4" />
+        </div>
+      </MainLayout>
+    );
+  }
+
+  if (!painting) {
+    return (
+      <MainLayout>
+        <div className="max-w-5xl">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to gallery
+          </Link>
+          <p className="text-lg text-muted-foreground">Painting not found.</p>
+        </div>
+      </MainLayout>
+    );
+  }
+
+  return (
+    <MainLayout>
+      <div className="max-w-5xl animate-fade-in">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to gallery
+        </Link>
+
+        {/* Artwork Image */}
+        <div className="gallery-card mb-8">
+          <img
+            src={painting.image_url}
+            alt={painting.title}
+            className="w-full h-auto max-h-[60vh] object-contain"
+          />
+        </div>
+
+        {/* Artwork Details */}
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h1 className="artwork-title text-5xl mb-6">{painting.title}</h1>
+            {painting.description && (
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                {painting.description}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            {painting.medium && (
+              <p className="text-muted-foreground">{painting.medium}</p>
+            )}
+            {painting.dimensions && (
+              <p className="text-muted-foreground">{painting.dimensions}</p>
+            )}
+            {painting.year && (
+              <p className="text-muted-foreground">{painting.year}</p>
+            )}
+
+            <Button className="mt-6 rounded-full px-8 py-6 text-base">
+              Inquire about this work
+            </Button>
+          </div>
+        </div>
+      </div>
+    </MainLayout>
+  );
+};
+
+export default WorkDetail;

@@ -2,95 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Elegant Art Gallery Design System - Belinda FC Lo Portfolio */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
+    /* Gallery-inspired warm off-white palette */
+    --background: 40 20% 97.5%; /* #F9F8F6 */
+    --foreground: 30 10% 15%;
+    
+    --card: 40 20% 97.5%;
+    --card-foreground: 30 10% 15%;
+    
+    --popover: 40 20% 97.5%;
+    --popover-foreground: 30 10% 15%;
+    
+    /* Warm charcoal primary */
+    --primary: 30 8% 20%;
+    --primary-foreground: 40 20% 97.5%;
+    
+    /* Soft beige/taupe secondary */
+    --secondary: 35 15% 90%;
+    --secondary-foreground: 30 10% 25%;
+    
+    /* Muted tones */
+    --muted: 35 12% 88%;
+    --muted-foreground: 30 8% 45%;
+    
+    /* Warm accent */
+    --accent: 35 15% 92%;
+    --accent-foreground: 30 10% 20%;
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: 30 8% 30%;
+    
+    --radius: 1rem;
+    
+    /* Sidebar tokens */
+    --sidebar-background: 40 18% 95%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 30 8% 20%;
+    --sidebar-primary-foreground: 40 20% 97.5%;
+    --sidebar-accent: 35 15% 90%;
+    --sidebar-accent-foreground: 30 10% 20%;
+    --sidebar-border: 35 15% 88%;
+    --sidebar-ring: 30 8% 30%;
+    
+    /* Custom gallery tokens */
+    --gallery-shadow: 0 4px 20px -4px hsl(30 10% 20% / 0.08);
+    --gallery-shadow-hover: 0 8px 30px -4px hsl(30 10% 20% / 0.12);
+    --card-radius: 1.25rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
+    --background: 30 10% 8%;
+    --foreground: 40 20% 95%;
+    
+    --card: 30 10% 10%;
+    --card-foreground: 40 20% 95%;
+    
+    --popover: 30 10% 10%;
+    --popover-foreground: 40 20% 95%;
+    
+    --primary: 40 20% 95%;
+    --primary-foreground: 30 10% 10%;
+    
+    --secondary: 30 8% 18%;
+    --secondary-foreground: 40 20% 95%;
+    
+    --muted: 30 8% 18%;
+    --muted-foreground: 35 12% 60%;
+    
+    --accent: 30 8% 18%;
+    --accent-foreground: 40 20% 95%;
+    
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    --border: 30 8% 18%;
+    --input: 30 8% 18%;
+    --ring: 40 20% 80%;
+    
+    --sidebar-background: 30 10% 10%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 40 20% 95%;
+    --sidebar-primary-foreground: 30 10% 10%;
+    --sidebar-accent: 30 8% 15%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 30 8% 15%;
+    --sidebar-ring: 40 20% 70%;
   }
 }
 
@@ -98,8 +103,61 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
+  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  .gallery-card {
+    @apply rounded-[1.25rem] overflow-hidden transition-all duration-300;
+    box-shadow: var(--gallery-shadow);
+  }
+  
+  .gallery-card:hover {
+    box-shadow: var(--gallery-shadow-hover);
+    transform: translateY(-2px);
+  }
+  
+  .nav-button {
+    @apply px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium transition-all duration-200;
+  }
+  
+  .nav-button:hover {
+    @apply bg-muted;
+  }
+  
+  .nav-button.active {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .artist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  
+  .artwork-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
