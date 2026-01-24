@@ -11,7 +11,7 @@ const ArtistSidebar = () => {
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-80 bg-background p-8 flex flex-col justify-between z-10">
+    <aside className="hidden md:flex fixed left-0 top-0 h-screen w-80 bg-background p-8 flex-col justify-between z-10">
       {/* Artist Name & Title */}
       <div>
         <h1 className="artist-name text-6xl leading-tight mb-2">
